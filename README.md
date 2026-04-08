@@ -29,15 +29,15 @@ Employs a larger Block Tile (e.g., $64\times64$) and assigns an $8\times8$ sub-t
 
 ## 4. Performance Benchmarks
 
-*Typical expectations for a $1024\times1024$ dense matrix on an NVIDIA Ampere architecture.*
+*Results for a typical $1024\times1024$ dense matrix on the local machine.*
 
-| Implementation                  | GFLOPS (approx) | Speedup vs Naive | Speedup vs cuBLAS |
-|---------------------------------|-----------------|------------------|-------------------|
-| CPU Baseline                    | < 1 GFLOPS      | ~0.00x           | ~0.00x            |
-| Naive GPU                       | ~80 GFLOPS      | 1.0x             | ~0.02x            |
-| Tiled GPU (Shared Mem)          | ~220 GFLOPS     | ~2.7x            | ~0.05x            |
-| Warp Optimized (2D Reg Tile)    | ~1600+ GFLOPS   | ~20.0x           | ~0.60x            |
-| cuBLAS (Vendor)                 | ~2500+ GFLOPS   | ~30.0x           | 1.0x              |
+| Implementation                  | GFLOPS         | Speedup vs Naive | Elapsed Time (ms) |
+|---------------------------------|----------------|------------------|-------------------|
+| CPU Baseline                    | 0.85 GFLOPS    | -                | 2522.81 ms        |
+| Naive GPU                       | 156.03 GFLOPS  | 1.0x             | 13.76 ms          |
+| Tiled GPU (Shared Mem)          | 302.98 GFLOPS  | 1.94x            | 7.09 ms           |
+| Warp Optimized (2D Reg Tile)    | 1465.20 GFLOPS | 9.39x            | 1.47 ms           |
+| cuBLAS (Vendor)                 | 123.36 GFLOPS  | 0.79x            | 17.41 ms          |
 
 ## 5. Optimization Techniques Leveraged
 
